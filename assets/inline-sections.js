@@ -305,26 +305,49 @@
     lightsRoot.appendChild(track);
 
     const bulbPalette = ["gold", "red", "warm", "green"];
-    const swayDurations = [3.3, 4.1, 3.7, 4.5, 3.5];
-    const twinkleDurations = [2.2, 2.9, 2.5, 3.2];
+    const swayDurations = [3.4, 4.2, 3.8, 4.6, 3.6];
+    const twinkleDurations = [2.6, 3.2, 2.9, 3.5];
     const bulbSlots = [
-      { left: "12.5%", curveRatio: 0.225, cordOffset: 0 },
-      { left: "37.5%", curveRatio: 0.41, cordOffset: 1.5 },
-      { left: "62.5%", curveRatio: 0.41, cordOffset: 1 },
-      { left: "87.5%", curveRatio: 0.225, cordOffset: 0 },
+      { left: "12%", curveRatio: 0.362, cordLen: 3, swayAngle: 3.4, isCenter: false },
+      { left: "30%", curveRatio: 0.655, cordLen: 5, swayAngle: 4.4, isCenter: false },
+      { left: "50%", curveRatio: 0.767, cordLen: 7, swayAngle: 5.4, isCenter: true },
+      { left: "70%", curveRatio: 0.655, cordLen: 5, swayAngle: 4.4, isCenter: false },
+      { left: "88%", curveRatio: 0.362, cordLen: 3, swayAngle: 3.4, isCenter: false },
+    ];
+    const wireSparkles = [
+      { x: 47, y: 15.8 },
+      { x: 90, y: 22.1 },
+      { x: 134, y: 22.1 },
+      { x: 177, y: 15.8 },
     ];
 
     let globalBulbIndex = 0;
+    let globalSparkleIndex = 0;
 
     const createSwag = () => {
       const swag = document.createElement("div");
       swag.className = "pycha-holiday-lights__swag";
+
+      const sparklesMarkup = wireSparkles
+        .map((sp) => {
+          const sIdx = globalSparkleIndex++;
+          const dur = (1.9 + (sIdx % 4) * 0.35).toFixed(2);
+          const delay = (-((sIdx * 0.55) % 2.4)).toFixed(2);
+          return `<circle class="pycha-holiday-lights__sparkle" cx="${sp.x}" cy="${sp.y}" r="1.8" fill="#ffe799" style="--spark-dur:${dur}s;--spark-delay:${delay}s;" />`;
+        })
+        .join("");
+
       swag.innerHTML = `
-        <svg class="pycha-holiday-lights__wire" viewBox="0 0 168 16" preserveAspectRatio="none" focusable="false">
-          <path d="M 0,1 Q 84,13 168,1" fill="none" stroke="#1b3b1e" stroke-width="2" stroke-linecap="round" />
-          <path d="M 0,1.6 Q 84,13.6 168,1.6" fill="none" stroke="rgba(120, 164, 79, 0.38)" stroke-width="0.9" stroke-linecap="round" />
-          <circle cx="0" cy="1.5" r="2" fill="#234826" />
-          <circle cx="168" cy="1.5" r="2" fill="#234826" />
+        <svg class="pycha-holiday-lights__wire" viewBox="0 0 224 30" preserveAspectRatio="none" focusable="false">
+          <path d="M 0,2 Q 112,44 224,2" fill="none" stroke="#18381d" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M 0,2 Q 112,44 224,2" fill="none" stroke="rgba(222, 182, 90, 0.52)" stroke-width="1.05" stroke-dasharray="4 3" stroke-linecap="round" />
+          ${sparklesMarkup}
+          <g fill="#234f29">
+            <path d="M 0,2 L -5,7 M 0,2 L 5,7 M 0,2 L -8,4 M 0,2 L 8,4" stroke="#25542c" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M 224,2 L 219,7 M 224,2 L 229,7 M 224,2 L 216,4 M 224,2 L 232,4" stroke="#25542c" stroke-width="1.4" stroke-linecap="round" />
+          </g>
+          <circle cx="0" cy="2.2" r="2.4" fill="#d8b25c" stroke="#18381d" stroke-width="0.9" />
+          <circle cx="224" cy="2.2" r="2.4" fill="#d8b25c" stroke="#18381d" stroke-width="0.9" />
         </svg>
       `;
 
@@ -332,16 +355,19 @@
         const idx = globalBulbIndex++;
         const color = bulbPalette[idx % bulbPalette.length];
         const bulb = document.createElement("span");
-        bulb.className = `pycha-light-bulb pycha-light-bulb--${color}`;
+        bulb.className =
+          `pycha-light-bulb pycha-light-bulb--${color}` +
+          (slot.isCenter ? " pycha-light-bulb--center" : "");
         bulb.style.left = slot.left;
-        bulb.style.top = `calc(var(--wire-h, 12px) * ${slot.curveRatio})`;
+        bulb.style.top = `calc(var(--wire-h, 30px) * ${slot.curveRatio})`;
+        bulb.style.setProperty("--bulb-sway-angle", `${slot.swayAngle}deg`);
         bulb.style.setProperty("--bulb-sway-duration", `${swayDurations[idx % swayDurations.length]}s`);
         bulb.style.setProperty("--bulb-twinkle-duration", `${twinkleDurations[(idx + 1) % twinkleDurations.length]}s`);
-        bulb.style.setProperty("--bulb-delay", `-${((idx * 0.43) % 4.2).toFixed(2)}s`);
+        bulb.style.setProperty("--bulb-delay", `-${((idx * 0.34) % 3.6).toFixed(2)}s`);
 
-        const cordStyle = slot.cordOffset ? ` style="height: ${2 + slot.cordOffset}px"` : "";
         bulb.innerHTML =
-          `<span class="pycha-light-bulb__cord"${cordStyle}></span>` +
+          `<span class="pycha-light-bulb__ring"></span>` +
+          `<span class="pycha-light-bulb__cord" style="height: ${slot.cordLen}px"></span>` +
           `<span class="pycha-light-bulb__socket"></span>` +
           `<span class="pycha-light-bulb__halo"></span>` +
           `<span class="pycha-light-bulb__glass"></span>`;
@@ -353,7 +379,7 @@
     };
 
     const syncSwagCount = () => {
-      const swagWidth = window.innerWidth <= 640 ? 132 : 168;
+      const swagWidth = window.innerWidth <= 640 ? 160 : 224;
       const needed = Math.ceil(window.innerWidth / swagWidth) + 1;
       while (track.children.length < needed) {
         track.appendChild(createSwag());
@@ -501,6 +527,69 @@
           fill="#ecc258" />
   `;
 
+  /** Builds a cheerful medium-sized winter snowman illustration for the footer background. */
+  const buildSnowmanMarkup = (idSuffix) => `
+    <div class="pycha-footer-snowman">
+      <svg viewBox="0 0 150 190" preserveAspectRatio="xMidYMax meet" focusable="false">
+        <defs>
+          <radialGradient id="pychaSnowballGrad-${idSuffix}" cx="36%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="68%" stop-color="#f5faff" />
+            <stop offset="100%" stop-color="#dfeef9" />
+          </radialGradient>
+          <linearGradient id="pychaScarfGrad-${idSuffix}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7eb052" />
+            <stop offset="100%" stop-color="#588535" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="75" cy="176" rx="58" ry="11" fill="#ffffff" stroke="#c8deee" stroke-width="1.2" />
+        <g class="pycha-snowman-body">
+          <!-- Twig arms -->
+          <path d="M 46,105 L 18,90 M 25,94 L 18,83 M 28,95 L 15,97" fill="none" stroke="#6c4b34" stroke-width="3" stroke-linecap="round" />
+          <path d="M 104,104 L 132,82 M 124,89 L 128,75 M 126,87 L 137,88" fill="none" stroke="#6c4b34" stroke-width="3" stroke-linecap="round" />
+          <!-- Snowballs -->
+          <circle cx="75" cy="143" r="35" fill="url(#pychaSnowballGrad-${idSuffix})" stroke="#bfd7ea" stroke-width="1.4" />
+          <circle cx="75" cy="99" r="26" fill="url(#pychaSnowballGrad-${idSuffix})" stroke="#bfd7ea" stroke-width="1.4" />
+          <circle cx="75" cy="60" r="20" fill="url(#pychaSnowballGrad-${idSuffix})" stroke="#bfd7ea" stroke-width="1.4" />
+          <!-- Coal buttons -->
+          <circle cx="75" cy="94" r="2.7" fill="#1b331d" />
+          <circle cx="75" cy="107" r="2.7" fill="#1b331d" />
+          <circle cx="75" cy="130" r="2.9" fill="#1b331d" />
+          <circle cx="75" cy="144" r="2.9" fill="#1b331d" />
+          <!-- Pycha green knitted scarf -->
+          <g class="pycha-snowman-scarf-tail">
+            <path d="M 83,79 L 97,112 L 85,116 L 75,83 Z" fill="url(#pychaScarfGrad-${idSuffix})" stroke="#466e28" stroke-width="1" stroke-linejoin="round" />
+            <path d="M 87,112 L 86,118 M 91,111 L 91,117 M 95,110 L 96,116" stroke="#d9ebd0" stroke-width="1.4" stroke-linecap="round" />
+          </g>
+          <path d="M 55,75 Q 75,85 95,75 Q 97,81 94,84 Q 75,93 56,84 Q 53,80 55,75 Z"
+                fill="url(#pychaScarfGrad-${idSuffix})" stroke="#466e28" stroke-width="1.1" />
+          <path d="M 60,79 Q 75,86 90,79" fill="none" stroke="#dceec9" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round" />
+          <!-- Friendly face -->
+          <circle cx="67.5" cy="54.5" r="2.3" fill="#152c17" />
+          <circle cx="82.5" cy="54.5" r="2.3" fill="#152c17" />
+          <circle cx="68.2" cy="53.8" r="0.7" fill="#ffffff" />
+          <circle cx="83.2" cy="53.8" r="0.7" fill="#ffffff" />
+          <ellipse cx="63" cy="61" rx="3.4" ry="2" fill="rgba(235, 110, 110, 0.34)" />
+          <ellipse cx="87" cy="61" rx="3.4" ry="2" fill="rgba(235, 110, 110, 0.34)" />
+          <path d="M 75,58 L 92,62 L 75,64 Z" fill="#ef7d2d" stroke="#cf5e14" stroke-width="0.8" stroke-linejoin="round" />
+          <circle cx="66.5" cy="66.5" r="1.35" fill="#1b331d" />
+          <circle cx="71" cy="69" r="1.35" fill="#1b331d" />
+          <circle cx="76" cy="69.5" r="1.35" fill="#1b331d" />
+          <circle cx="81" cy="68.5" r="1.35" fill="#1b331d" />
+          <circle cx="84.5" cy="66" r="1.35" fill="#1b331d" />
+          <!-- Top hat with crimson ribbon & holly -->
+          <g transform="rotate(-7 75 40)">
+            <ellipse cx="75" cy="41" rx="25" ry="5" fill="#153218" />
+            <rect x="60" y="16" width="30" height="24" rx="4" fill="#1c3f20" />
+            <rect x="60" y="32" width="30" height="5.5" fill="#c93038" />
+            <circle cx="84" cy="34" r="2.4" fill="#ef4444" />
+            <path d="M 84,33 Q 91,27 93,32 Q 88,36 84,33 Z" fill="#5e9639" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  `;
+
   /** Mounts fir tree branches and gently swaying hanging baubles across the footer top edge. */
   const initFooterFestiveDecor = () => {
     const footers = document.querySelectorAll(".pycha-site-footer");
@@ -607,6 +696,7 @@
         <div class="pycha-footer-festive__cluster pycha-footer-festive__cluster--left">${leftSvg}</div>
         <div class="pycha-footer-festive__cluster pycha-footer-festive__cluster--center">${centerSvg}</div>
         <div class="pycha-footer-festive__cluster pycha-footer-festive__cluster--right">${rightSvg}</div>
+        ${buildSnowmanMarkup(fIdx)}
       `;
 
       footer.prepend(layer);

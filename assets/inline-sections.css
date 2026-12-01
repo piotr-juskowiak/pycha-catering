@@ -2102,40 +2102,42 @@
   align-content: center;
   align-items: center;
   min-height: 186px;
-  padding: 28px 264px 28px 34px;
-  border: 1px solid rgba(136, 184, 88, 0.24);
+  padding: 32px 38px;
+  border: 1px solid rgba(120, 164, 79, 0.36);
   border-radius: 26px;
-  background:
-    radial-gradient(circle at 12% 0%, rgba(140, 196, 86, 0.2), transparent 55%),
-    linear-gradient(135deg, #164226 0%, #10321c 58%, #0b2414 100%);
-  box-shadow: 0 20px 44px rgba(11, 37, 12, 0.14);
+  background-color: #6b9744;
+  background-image:
+    linear-gradient(
+      96deg,
+      rgba(82, 122, 47, 0.96) 0%,
+      rgba(108, 152, 66, 0.90) 38%,
+      rgba(120, 164, 79, 0.66) 66%,
+      rgba(94, 138, 56, 0.34) 100%
+    ),
+    url("/assets/footer-catering-v4/contact-bg.webp");
+  background-position: center right;
+  background-size: cover;
+  box-shadow: 0 20px 44px rgba(74, 122, 49, 0.18);
   overflow: hidden;
 }
 
 .pycha-site-footer__contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 14% 12%, rgba(235, 248, 210, 0.16), transparent 52%);
+  pointer-events: none;
+}
+
+.pycha-site-footer__contact::after {
   content: none;
   display: none;
 }
 
-.pycha-site-footer__contact::after {
-  content: "";
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  bottom: 10px;
-  left: auto;
+.pycha-site-footer__contact > * {
+  position: relative;
   z-index: 1;
-  width: 230px;
-  height: auto;
-  border-radius: 18px;
-  background:
-    linear-gradient(180deg, rgba(11, 37, 12, 0) 60%, rgba(11, 37, 12, 0.14) 100%),
-    url("/assets/footer-catering-v4/contact-bg.webp") center / cover no-repeat;
-  box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.22),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-  opacity: 1;
-  pointer-events: none;
 }
 
 .pycha-site-footer__eyebrow {
@@ -2144,10 +2146,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #cde6ad;
+  color: #f2f9e6;
   font: 700 11px/1.2 "Rubik", sans-serif;
   letter-spacing: .14em;
   text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(24, 52, 14, 0.24);
 }
 
 .pycha-site-footer__eyebrow::before {
@@ -2155,8 +2158,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #8cc456;
-  box-shadow: 0 0 0 4px rgba(140, 196, 86, 0.22);
+  background: #e1f5c2;
+  box-shadow: 0 0 0 4px rgba(225, 245, 194, 0.28);
   flex-shrink: 0;
 }
 
@@ -2170,11 +2173,12 @@
   line-height: 1;
   letter-spacing: -.025em;
   text-decoration: none;
+  text-shadow: 0 2px 12px rgba(20, 48, 12, 0.25);
   margin-bottom: 6px;
 }
 
 .pycha-site-footer__phone:hover {
-  color: #d6edb8 !important;
+  color: #f3fae6 !important;
 }
 
 .pycha-site-footer__email {
@@ -2184,12 +2188,12 @@
   align-items: center;
   min-height: 38px;
   padding: 6px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #f4f9ee !important;
+  color: #ffffff !important;
   font: 500 13.5px/1.2 "Rubik", sans-serif;
   white-space: nowrap;
   text-decoration: none;
@@ -2197,8 +2201,8 @@
 }
 
 .pycha-site-footer__email:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(214, 237, 184, 0.45);
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.56);
   color: #ffffff !important;
 }
 
@@ -2214,17 +2218,19 @@
   flex: 0 0 38px;
   width: 38px;
   height: 38px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  background: rgba(52, 86, 26, 0.44);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
-  box-shadow: none;
+  box-shadow: 0 4px 12px rgba(18, 42, 10, 0.16);
 }
 
 .pycha-site-footer__socials a:hover {
-  border-color: #8cc456;
-  background: #8cc456;
-  color: #0c2614;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #4a7a31;
+  box-shadow: 0 8px 18px rgba(20, 48, 12, 0.2);
 }
 
 .pycha-site-footer__trust-hub {
@@ -2492,11 +2498,7 @@
   }
 
   .pycha-site-footer__contact {
-    padding: 26px 218px 26px 28px;
-  }
-
-  .pycha-site-footer__contact::after {
-    width: 190px;
+    padding: 28px 30px;
   }
 
   .pycha-trust-hub__features {
@@ -2524,11 +2526,7 @@
 
   .pycha-site-footer__contact {
     min-height: 170px;
-    padding: 26px 242px 26px 28px;
-  }
-
-  .pycha-site-footer__contact::after {
-    width: 214px;
+    padding: 28px 30px;
   }
 }
 
@@ -2584,18 +2582,21 @@
     align-items: start;
     gap: 10px;
     min-height: 0;
-    padding: 22px;
+    padding: 24px 22px;
     border-radius: 20px;
+    background-image:
+      linear-gradient(
+        165deg,
+        rgba(82, 122, 47, 0.94) 0%,
+        rgba(104, 148, 63, 0.86) 58%,
+        rgba(88, 130, 52, 0.62) 100%
+      ),
+      url("/assets/footer-catering-v4/contact-bg.webp");
   }
 
   .pycha-site-footer__contact::after {
-    display: block;
-    position: static;
-    grid-column: 1 / -1;
-    width: 100%;
-    height: 130px;
-    margin-top: 6px;
-    border-radius: 14px;
+    content: none;
+    display: none;
   }
 
   .pycha-site-footer__email {
@@ -2669,21 +2670,37 @@
   pointer-events: none;
 }
 
+.header-section.has-holiday-lights + .home-hero-section {
+  padding-top: 222px;
+}
+
+.header-section.has-holiday-lights + .about-hero-section {
+  padding-top: 214px !important;
+}
+
 .header-section.has-holiday-lights + .blog-product-section {
-  padding-top: 192px !important;
+  padding-top: 210px !important;
 }
 
 .header-section.has-holiday-lights + .contact-page-content .contact-hero {
-  padding-top: clamp(172px, 15vw, 200px);
+  padding-top: clamp(192px, 16vw, 214px);
+}
+
+.header-section.has-holiday-lights ~ .menu-static {
+  padding-top: clamp(188px, 15vw, 214px);
+}
+
+.header-section.has-holiday-lights + main .order-process {
+  padding-top: clamp(198px, 15vw, 224px);
 }
 
 .pycha-holiday-lights {
-  --wire-h: 12px;
+  --wire-h: 30px;
   position: absolute;
   top: calc(100% - 1px);
   left: 0;
   right: 0;
-  height: 36px;
+  height: 66px;
   overflow: hidden;
   pointer-events: none;
   z-index: 5;
@@ -2700,9 +2717,9 @@
 
 .pycha-holiday-lights__swag {
   position: relative;
-  flex: 0 0 168px;
-  width: 168px;
-  height: 36px;
+  flex: 0 0 224px;
+  width: 224px;
+  height: 66px;
 }
 
 .pycha-holiday-lights__wire {
@@ -2712,55 +2729,71 @@
   overflow: visible;
 }
 
+.pycha-holiday-lights__sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pychaMicroSparkle var(--spark-dur, 2.4s) ease-in-out infinite alternate;
+  animation-delay: var(--spark-delay, 0s);
+}
+
 .pycha-light-bulb {
-  --bulb-glow: rgba(245, 168, 28, 0.42);
-  --bulb-halo: rgba(255, 208, 92, 0.36);
-  --bulb-top: #fff6c9;
-  --bulb-mid: #f7b628;
-  --bulb-edge: #d97706;
+  --bulb-glow: rgba(245, 168, 28, 0.56);
+  --bulb-halo: rgba(255, 208, 92, 0.44);
+  --bulb-top: #fff9d6;
+  --bulb-mid: #f7b829;
+  --bulb-edge: #d87a08;
+  --bulb-sway-angle: 4.2deg;
   --bulb-sway-duration: 3.8s;
-  --bulb-twinkle-duration: 2.8s;
+  --bulb-twinkle-duration: 3.1s;
   --bulb-delay: 0s;
   position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 16px;
-  margin-left: -8px;
+  width: 18px;
+  margin-left: -9px;
   transform-origin: 50% 0%;
-  animation: pychaLightSway var(--bulb-sway-duration) ease-in-out infinite alternate;
+  animation: pychaLightSway var(--bulb-sway-duration) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   animation-delay: var(--bulb-delay);
   will-change: transform;
 }
 
+.pycha-light-bulb__ring {
+  width: 4px;
+  height: 4px;
+  border: 1.2px solid #cfa54a;
+  border-radius: 50%;
+  margin-bottom: -1px;
+}
+
 .pycha-light-bulb__cord {
-  width: 1.5px;
-  height: 2px;
-  background: #1b3b1e;
+  width: 1.6px;
+  height: 4px;
+  background: linear-gradient(180deg, #1b3b1e 0%, #2c5931 100%);
   border-radius: 1px;
 }
 
 .pycha-light-bulb__socket {
   position: relative;
   z-index: 2;
-  width: 5.5px;
-  height: 4.5px;
-  border-radius: 2px 2px 1px 1px;
-  background: linear-gradient(180deg, #1d3f20 0%, #2d5930 65%, #cfa64e 65%, #b5892e 100%);
-  box-shadow: 0 1px 1.5px rgba(11, 37, 12, 0.28);
+  width: 7px;
+  height: 5.5px;
+  border-radius: 2px 2px 1.5px 1.5px;
+  background: linear-gradient(180deg, #1d3f20 0%, #2d5930 38%, #e2be69 40%, #b58628 100%);
+  box-shadow: 0 1px 2px rgba(11, 37, 12, 0.26);
 }
 
 .pycha-light-bulb__halo {
   position: absolute;
-  top: 2px;
+  top: 4px;
   left: 50%;
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--bulb-halo) 0%, rgba(255, 255, 255, 0) 72%);
+  background: radial-gradient(circle, var(--bulb-halo) 0%, rgba(255, 255, 255, 0) 70%);
   transform: translate3d(-50%, 0, 0) scale(0.95);
   pointer-events: none;
-  animation: pychaLightHalo var(--bulb-twinkle-duration) ease-in-out infinite alternate;
+  animation: pychaLightHalo var(--bulb-twinkle-duration) ease-in-out infinite;
   animation-delay: var(--bulb-delay);
   will-change: transform, opacity;
 }
@@ -2768,10 +2801,10 @@
 .pycha-light-bulb__glass {
   position: relative;
   z-index: 1;
-  width: 8px;
-  height: 12px;
+  width: 9.5px;
+  height: 13.5px;
   margin-top: -0.5px;
-  border-radius: 46% 46% 52% 52% / 36% 36% 64% 64%;
+  border-radius: 48% 48% 52% 52% / 36% 36% 64% 64%;
   background: radial-gradient(
     circle at 38% 36%,
     var(--bulb-top) 0%,
@@ -2779,12 +2812,28 @@
     var(--bulb-edge) 100%
   );
   box-shadow:
-    inset 0 -2px 3px rgba(11, 37, 12, 0.14),
-    0 1px 2px rgba(11, 37, 12, 0.2),
-    0 2px 8px var(--bulb-glow);
-  animation: pychaLightTwinkle var(--bulb-twinkle-duration) ease-in-out infinite alternate;
+    inset 0 -2px 3.5px rgba(11, 37, 12, 0.16),
+    inset 0 1px 2px rgba(255, 255, 255, 0.65),
+    0 1.5px 2.5px rgba(11, 37, 12, 0.22),
+    0 2px 10px var(--bulb-glow);
+  animation: pychaLightCascade var(--bulb-twinkle-duration) ease-in-out infinite;
   animation-delay: var(--bulb-delay);
   will-change: opacity, filter, transform;
+}
+
+.pycha-light-bulb--center .pycha-light-bulb__socket {
+  width: 8px;
+  height: 6px;
+}
+
+.pycha-light-bulb--center .pycha-light-bulb__glass {
+  width: 11px;
+  height: 15.5px;
+}
+
+.pycha-light-bulb--center .pycha-light-bulb__halo {
+  width: 40px;
+  height: 40px;
 }
 
 .pycha-light-bulb__glass::before {
@@ -2792,10 +2841,10 @@
   position: absolute;
   top: 2.5px;
   left: 2px;
-  width: 2.4px;
-  height: 5px;
+  width: 2.5px;
+  height: 5.5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.86);
   transform: rotate(-14deg);
 }
 
@@ -2804,11 +2853,12 @@
   position: absolute;
   top: 4.5px;
   left: 50%;
-  width: 3px;
-  height: 4.5px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  filter: blur(0.6px);
+  width: 4px;
+  height: 5.5px;
+  border: 1.1px solid rgba(255, 252, 224, 0.92);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
   transform: translateX(-50%);
 }
 
@@ -2846,39 +2896,55 @@
 
 @keyframes pychaLightSway {
   0% {
-    transform: rotate(-3.2deg);
+    transform: rotate(calc(var(--bulb-sway-angle) * -1));
   }
   100% {
-    transform: rotate(3.2deg);
+    transform: rotate(var(--bulb-sway-angle));
   }
 }
 
-@keyframes pychaLightTwinkle {
-  0% {
-    opacity: 0.72;
-    filter: brightness(0.9) saturate(0.95);
-    transform: scale(0.96);
+@keyframes pychaLightCascade {
+  0%, 100% {
+    opacity: 0.62;
+    filter: brightness(0.84) saturate(0.92);
+    transform: scale(0.94);
   }
-  50% {
-    opacity: 0.94;
-    filter: brightness(1.06) saturate(1.06);
+  35% {
+    opacity: 0.92;
+    filter: brightness(1.06) saturate(1.05);
     transform: scale(1.01);
   }
-  100% {
+  65% {
     opacity: 1;
-    filter: brightness(1.16) saturate(1.12);
-    transform: scale(1.05);
+    filter: brightness(1.26) saturate(1.16);
+    transform: scale(1.08);
+  }
+  85% {
+    opacity: 0.88;
+    filter: brightness(1.02) saturate(1.04);
+    transform: scale(1);
   }
 }
 
 @keyframes pychaLightHalo {
+  0%, 100% {
+    opacity: 0.24;
+    transform: translate3d(-50%, 0, 0) scale(0.7);
+  }
+  65% {
+    opacity: 0.96;
+    transform: translate3d(-50%, 0, 0) scale(1.3);
+  }
+}
+
+@keyframes pychaMicroSparkle {
   0% {
-    opacity: 0.35;
-    transform: translate3d(-50%, 0, 0) scale(0.84);
+    opacity: 0.28;
+    transform: scale(0.72);
   }
   100% {
-    opacity: 0.92;
-    transform: translate3d(-50%, 0, 0) scale(1.18);
+    opacity: 1;
+    transform: scale(1.18);
   }
 }
 
@@ -2923,52 +2989,76 @@
 
 @media (max-width: 640px) {
   .header-section.has-holiday-lights + .home-hero-section {
-    padding-top: 162px;
+    padding-top: 178px;
+  }
+
+  .header-section.has-holiday-lights + .about-hero-section {
+    padding-top: 178px !important;
   }
 
   .header-section.has-holiday-lights + .blog-product-section {
-    padding-top: 164px !important;
+    padding-top: 194px !important;
   }
 
   .header-section.has-holiday-lights + .contact-page-content .contact-hero {
-    padding-top: 204px;
+    padding-top: 232px;
+  }
+
+  .header-section.has-holiday-lights ~ .menu-static {
+    padding-top: 182px;
   }
 
   .pycha-holiday-lights {
-    --wire-h: 10px;
-    height: 30px;
+    --wire-h: 22px;
+    height: 48px;
   }
 
   .pycha-holiday-lights__swag {
-    flex: 0 0 132px;
-    width: 132px;
-    height: 30px;
+    flex: 0 0 160px;
+    width: 160px;
+    height: 48px;
+  }
+
+  .pycha-light-bulb__ring {
+    width: 3px;
+    height: 3px;
   }
 
   .pycha-light-bulb__cord {
-    height: 1.5px;
+    height: 2.5px;
   }
 
   .pycha-light-bulb__socket {
-    width: 4.5px;
-    height: 3.5px;
+    width: 5.5px;
+    height: 4px;
   }
 
   .pycha-light-bulb__glass {
+    width: 7.5px;
+    height: 11px;
+  }
+
+  .pycha-light-bulb--center .pycha-light-bulb__socket {
     width: 6.5px;
-    height: 10px;
+    height: 4.5px;
+  }
+
+  .pycha-light-bulb--center .pycha-light-bulb__glass {
+    width: 8.5px;
+    height: 12.5px;
   }
 
   .pycha-light-bulb__halo {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pycha-light-bulb,
   .pycha-light-bulb__glass,
-  .pycha-light-bulb__halo {
+  .pycha-light-bulb__halo,
+  .pycha-holiday-lights__sparkle {
     animation: none !important;
   }
 
@@ -2999,11 +3089,57 @@
 
 .pycha-footer-festive {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 150px;
+  inset: 0;
   pointer-events: none;
   z-index: 1;
   user-select: none;
+}
+
+.pycha-footer-snowman {
+  position: absolute;
+  right: clamp(16px, 2.8vw, 48px);
+  bottom: 66px;
+  width: 136px;
+  height: 172px;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.pycha-footer-snowman svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pycha-snowman-body {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+  animation: pychaSnowmanBob 5.4s ease-in-out infinite alternate;
+}
+
+.pycha-snowman-scarf-tail {
+  transform-box: fill-box;
+  transform-origin: 18% 12%;
+  animation: pychaScarfFlutter 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes pychaSnowmanBob {
+  0% {
+    transform: rotate(-1.4deg) translateY(0);
+  }
+  100% {
+    transform: rotate(1.4deg) translateY(-2px);
+  }
+}
+
+@keyframes pychaScarfFlutter {
+  0% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(4deg);
+  }
 }
 
 .pycha-footer-festive__cluster {
@@ -3084,6 +3220,14 @@
     width: 360px;
     height: 98px;
   }
+
+  .pycha-footer-snowman {
+    right: 18px;
+    bottom: 44px;
+    width: 124px;
+    height: 158px;
+    opacity: 0.56;
+  }
 }
 
 @media (max-width: 780px) {
@@ -3100,6 +3244,14 @@
   .pycha-footer-festive__cluster--center {
     display: none;
   }
+
+  .pycha-footer-snowman {
+    right: 12px;
+    bottom: 58px;
+    width: 108px;
+    height: 138px;
+    opacity: 0.42;
+  }
 }
 
 @media (max-width: 480px) {
@@ -3112,11 +3264,20 @@
     width: 175px;
     height: 82px;
   }
+
+  .pycha-footer-snowman {
+    width: 96px;
+    height: 122px;
+    bottom: 64px;
+    opacity: 0.36;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pycha-footer-bauble,
-  .pycha-footer-star {
+  .pycha-footer-star,
+  .pycha-snowman-body,
+  .pycha-snowman-scarf-tail {
     animation: none !important;
   }
 }
