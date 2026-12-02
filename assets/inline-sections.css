@@ -3277,9 +3277,115 @@
   .pycha-footer-bauble,
   .pycha-footer-star,
   .pycha-snowman-body,
-  .pycha-snowman-scarf-tail {
+  .pycha-snowman-scarf-tail,
+  .pycha-wigilia-lights .pycha-light-bulb,
+  .pycha-wigilia-lights .pycha-light-bulb__glass,
+  .pycha-wigilia-lights .pycha-light-bulb__halo {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   WIGILIA NAV TAB: MINI HANGING CHRISTMAS LIGHTS DIRECTLY UNDER TAB
+   ========================================================================== */
+
+.header-section .nav-menu > .nav-link--wigilia {
+  position: relative;
+  overflow: visible;
+}
+
+.pycha-wigilia-lights {
+  position: absolute;
+  top: calc(100% - 7px);
+  left: 50%;
+  width: 78px;
+  height: 24px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
+
+.pycha-wigilia-lights__wire {
+  display: block;
+  width: 100%;
+  height: 14px;
+  overflow: visible;
+}
+
+.pycha-light-bulb--mini {
+  width: 12px;
+  margin-left: -6px;
+}
+
+.pycha-light-bulb--mini .pycha-light-bulb__ring {
+  width: 2.5px;
+  height: 2.5px;
+  border-width: 1px;
+}
+
+.pycha-light-bulb--mini .pycha-light-bulb__socket {
+  width: 5px;
+  height: 3.5px;
+}
+
+.pycha-light-bulb--mini .pycha-light-bulb__halo {
+  top: 2px;
+  width: 20px;
+  height: 20px;
+}
+
+.pycha-light-bulb--mini .pycha-light-bulb__glass {
+  width: 6.5px;
+  height: 9px;
+}
+
+.pycha-light-bulb--mini.pycha-light-bulb--center .pycha-light-bulb__socket {
+  width: 5.5px;
+  height: 4px;
+}
+
+.pycha-light-bulb--mini.pycha-light-bulb--center .pycha-light-bulb__glass {
+  width: 7.5px;
+  height: 10.5px;
+}
+
+.pycha-light-bulb--mini.pycha-light-bulb--center .pycha-light-bulb__halo {
+  width: 24px;
+  height: 24px;
+}
+
+.pycha-light-bulb--mini .pycha-light-bulb__glass::before {
+  top: 1.5px;
+  left: 1.5px;
+  width: 1.8px;
+  height: 3.8px;
+}
+
+.pycha-light-bulb--mini .pycha-light-bulb__glass::after {
+  top: 3px;
+  width: 2.8px;
+  height: 3.8px;
+  border-width: 0.9px;
+}
+
+@media (max-width: 991px) {
+  .header-section .nav-menu > .nav-link--wigilia {
+    padding-bottom: 24px;
+  }
+
+  .pycha-wigilia-lights {
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media print {
+  .pycha-wigilia-lights {
+    display: none !important;
+  }
+}
+
 
 

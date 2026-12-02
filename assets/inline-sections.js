@@ -391,6 +391,63 @@
     window.addEventListener("resize", syncSwagCount, { passive: true });
   };
 
+  /** Mounts a miniature string of animated Christmas lights directly under the Wigilia nav tab. */
+  const initWigiliaTabLights = () => {
+    const wigiliaLinks = document.querySelectorAll(
+      '.header-section .nav-menu a[href="/wigilia"], .header-section .nav-menu a[href="/wigilia.html"]'
+    );
+    if (!wigiliaLinks.length) return;
+
+    const miniBulbs = [
+      { left: "13%", top: "4.5px", color: "red", swayAngle: 4.5, swayDur: 3.1, twinkleDur: 2.3, delay: -0.2, cordLen: 1.5, isCenter: false },
+      { left: "31%", top: "7.5px", color: "gold", swayAngle: 5.0, swayDur: 3.6, twinkleDur: 2.7, delay: -0.9, cordLen: 2, isCenter: false },
+      { left: "50%", top: "8.5px", color: "green", swayAngle: 5.6, swayDur: 3.3, twinkleDur: 2.4, delay: -1.5, cordLen: 2.5, isCenter: true },
+      { left: "69%", top: "7.5px", color: "warm", swayAngle: 5.0, swayDur: 3.8, twinkleDur: 2.9, delay: -0.6, cordLen: 2, isCenter: false },
+      { left: "87%", top: "4.5px", color: "red", swayAngle: 4.5, swayDur: 3.4, twinkleDur: 2.5, delay: -1.9, cordLen: 1.5, isCenter: false },
+    ];
+
+    wigiliaLinks.forEach((link) => {
+      link.classList.add("nav-link--wigilia");
+      if (link.querySelector(".pycha-wigilia-lights")) return;
+
+      const garland = document.createElement("span");
+      garland.className = "pycha-wigilia-lights";
+      garland.setAttribute("aria-hidden", "true");
+      garland.innerHTML = `
+        <svg class="pycha-wigilia-lights__wire" viewBox="0 0 84 14" preserveAspectRatio="none" focusable="false">
+          <path d="M 2,2 Q 42,15 82,2" fill="none" stroke="#18381d" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M 2,2 Q 42,15 82,2" fill="none" stroke="rgba(222, 182, 90, 0.58)" stroke-width="0.9" stroke-dasharray="3 2.5" stroke-linecap="round" />
+          <circle cx="2" cy="2" r="1.6" fill="#d8b25c" stroke="#18381d" stroke-width="0.7" />
+          <circle cx="82" cy="2" r="1.6" fill="#d8b25c" stroke="#18381d" stroke-width="0.7" />
+        </svg>
+      `;
+
+      miniBulbs.forEach((slot) => {
+        const bulb = document.createElement("span");
+        bulb.className =
+          `pycha-light-bulb pycha-light-bulb--mini pycha-light-bulb--${slot.color}` +
+          (slot.isCenter ? " pycha-light-bulb--center" : "");
+        bulb.style.left = slot.left;
+        bulb.style.top = slot.top;
+        bulb.style.setProperty("--bulb-sway-angle", `${slot.swayAngle}deg`);
+        bulb.style.setProperty("--bulb-sway-duration", `${slot.swayDur}s`);
+        bulb.style.setProperty("--bulb-twinkle-duration", `${slot.twinkleDur}s`);
+        bulb.style.setProperty("--bulb-delay", `${slot.delay}s`);
+
+        bulb.innerHTML =
+          `<span class="pycha-light-bulb__ring"></span>` +
+          `<span class="pycha-light-bulb__cord" style="height: ${slot.cordLen}px"></span>` +
+          `<span class="pycha-light-bulb__socket"></span>` +
+          `<span class="pycha-light-bulb__halo"></span>` +
+          `<span class="pycha-light-bulb__glass"></span>`;
+
+        garland.appendChild(bulb);
+      });
+
+      link.appendChild(garland);
+    });
+  };
+
   /** Adds a festive snow drift cap along the top edge of the "Nasze menu" header button. */
   const initMenuButtonSnowCap = () => {
     const menuButtons = document.querySelectorAll(".header-section .nav-btn-wrap #openMenuModal");
@@ -919,6 +976,7 @@
 
   runWhenReady(() => {
     initHolidayLights();
+    initWigiliaTabLights();
     initMenuButtonSnowCap();
     initFooterFestiveDecor();
     initFallingSnow();
