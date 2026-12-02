@@ -3278,15 +3278,14 @@
   .pycha-footer-star,
   .pycha-snowman-body,
   .pycha-snowman-scarf-tail,
-  .pycha-wigilia-lights .pycha-light-bulb,
-  .pycha-wigilia-lights .pycha-light-bulb__glass,
-  .pycha-wigilia-lights .pycha-light-bulb__halo {
+  .pycha-wigilia-flake,
+  .pycha-wigilia-candy::before {
     animation: none !important;
   }
 }
 
 /* ==========================================================================
-   WIGILIA NAV TAB: MINI HANGING CHRISTMAS LIGHTS DIRECTLY UNDER TAB
+   WIGILIA NAV TAB: ANIMATED RED SNOWFLAKE + CANDY CANE STRIPE UNDERLINE
    ========================================================================== */
 
 .header-section .nav-menu > .nav-link--wigilia {
@@ -3294,95 +3293,132 @@
   overflow: visible;
 }
 
-.pycha-wigilia-lights {
-  position: absolute;
-  top: calc(100% - 7px);
-  left: 50%;
-  width: 78px;
-  height: 24px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  user-select: none;
-  z-index: 4;
+.pycha-wigilia-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.pycha-wigilia-lights__wire {
+.pycha-wigilia-flake {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  color: #c82323;
+  filter: drop-shadow(0 1px 2px rgba(200, 35, 35, 0.18));
+  transform-origin: center;
+  animation: pychaWigiliaFlakeSpin 11s linear infinite, pychaWigiliaFlakePulse 2.8s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.pycha-wigilia-flake svg {
   display: block;
   width: 100%;
-  height: 14px;
-  overflow: visible;
+  height: 100%;
 }
 
-.pycha-light-bulb--mini {
-  width: 12px;
-  margin-left: -6px;
+.pycha-wigilia-text {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  line-height: 1.25;
 }
 
-.pycha-light-bulb--mini .pycha-light-bulb__ring {
-  width: 2.5px;
-  height: 2.5px;
-  border-width: 1px;
+.pycha-wigilia-candy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  height: 7px;
+  border-radius: 999px;
+  border: 1px solid #b51f1f;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(190, 32, 32, 0.22);
+  pointer-events: none;
+  user-select: none;
 }
 
-.pycha-light-bulb--mini .pycha-light-bulb__socket {
-  width: 5px;
-  height: 3.5px;
+.pycha-wigilia-candy::before {
+  content: "";
+  position: absolute;
+  inset: -6px -28px -6px -28px;
+  background: repeating-linear-gradient(
+    135deg,
+    #cb2424 0px,
+    #cb2424 5px,
+    #ffffff 5px,
+    #ffffff 10px
+  );
+  animation: pychaCandyGlide 1.6s linear infinite;
+  will-change: transform;
 }
 
-.pycha-light-bulb--mini .pycha-light-bulb__halo {
-  top: 2px;
-  width: 20px;
-  height: 20px;
+.pycha-wigilia-candy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(120, 10, 10, 0.16) 100%
+  );
+  pointer-events: none;
 }
 
-.pycha-light-bulb--mini .pycha-light-bulb__glass {
-  width: 6.5px;
-  height: 9px;
+.header-section .nav-menu > .nav-link--wigilia:hover .pycha-wigilia-flake {
+  color: #dc2626;
 }
 
-.pycha-light-bulb--mini.pycha-light-bulb--center .pycha-light-bulb__socket {
-  width: 5.5px;
-  height: 4px;
+.header-section .nav-menu > .nav-link--wigilia:hover .pycha-wigilia-candy {
+  box-shadow: 0 3px 8px rgba(198, 36, 36, 0.34);
 }
 
-.pycha-light-bulb--mini.pycha-light-bulb--center .pycha-light-bulb__glass {
-  width: 7.5px;
-  height: 10.5px;
+@keyframes pychaWigiliaFlakeSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
-.pycha-light-bulb--mini.pycha-light-bulb--center .pycha-light-bulb__halo {
-  width: 24px;
-  height: 24px;
+@keyframes pychaWigiliaFlakePulse {
+  0% {
+    opacity: 0.86;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
-.pycha-light-bulb--mini .pycha-light-bulb__glass::before {
-  top: 1.5px;
-  left: 1.5px;
-  width: 1.8px;
-  height: 3.8px;
-}
-
-.pycha-light-bulb--mini .pycha-light-bulb__glass::after {
-  top: 3px;
-  width: 2.8px;
-  height: 3.8px;
-  border-width: 0.9px;
+@keyframes pychaCandyGlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(14.1421px, 0, 0);
+  }
 }
 
 @media (max-width: 991px) {
   .header-section .nav-menu > .nav-link--wigilia {
-    padding-bottom: 24px;
+    padding-bottom: 18px;
   }
 
-  .pycha-wigilia-lights {
-    top: 32px;
-    left: 50%;
-    transform: translateX(-50%);
+  .pycha-wigilia-candy {
+    top: calc(100% + 5px);
   }
 }
 
 @media print {
-  .pycha-wigilia-lights {
+  .pycha-wigilia-flake,
+  .pycha-wigilia-candy {
     display: none !important;
   }
 }
